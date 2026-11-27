@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Saira'; font-weight: 400; font-style: normal; src: url('../polices/Saira-400.ttf'); }
+  @font-face { font-family: 'Saira'; font-weight: 600; font-style: normal; src: url('../polices/Saira-600.ttf'); }
+  @font-face { font-family: 'Saira'; font-weight: 800; font-style: normal; src: url('../polices/Saira-800.ttf'); }
+  @font-face { font-family: 'Saira'; font-weight: 900; font-style: normal; src: url('../polices/Saira-900.ttf'); }
+  @font-face { font-family: 'Saira'; font-weight: 800; font-style: italic; src: url('../polices/Saira-800i.ttf'); }
+  @font-face { font-family: 'Saira'; font-weight: 900; font-style: italic; src: url('../polices/Saira-900i.ttf'); }
+  @font-face { font-family: 'Geist'; font-weight: 400; src: url('../polices/Geist-400.ttf'); }
+  @font-face { font-family: 'Geist'; font-weight: 500; src: url('../polices/Geist-500.ttf'); }
+  @font-face { font-family: 'Geist'; font-weight: 600; src: url('../polices/Geist-600.ttf'); }
+  @font-face { font-family: 'Geist'; font-weight: 700; src: url('../polices/Geist-700.ttf'); }
+  @font-face { font-family: 'Geist Mono'; font-weight: 400; src: url('../polices/GeistMono-400.ttf'); }
+  @font-face { font-family: 'Geist Mono'; font-weight: 600; src: url('../polices/GeistMono-600.ttf'); }
+  html, body { margin: 0; background: #000 }
+  canvas { display: block; width: 1080px; height: 1920px }
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="lib.js"></script>
+<script src="templates.js"></script>
+<script>
+  // engine.html?reel=<id>&lang=fr|en loads reels/<id>.js, then sets window.ready.
+  // Offline API: window.DUR, window.ENDAT, window.CUES, window.renderFrame(frame, 30, 2) → JPEG data URL.
+  const id = new URLSearchParams(location.search).get('reel');
+  const s = document.createElement('script'); s.src = `reels/${id}.js`;
+  s.onload = async () => {
+    await Promise.all([
+      document.fonts.load('italic 900 100px Saira'), document.fonts.load('italic 800 100px Saira'), document.fonts.load('900 100px Saira'),
+      document.fonts.load('800 100px Saira'), document.fonts.load('600 100px Saira'), document.fonts.load('400 100px Saira'),
+      document.fonts.load('600 40px Geist'), document.fonts.load('500 40px Geist'), document.fonts.load('700 40px Geist'), document.fonts.load('400 40px Geist'),
+      document.fonts.load('600 20px "Geist Mono"'), document.fonts.load('400 20px "Geist Mono"'),
+      new Promise(r => mark.complete ? r() : (mark.onload = r)),
+    ]).catch(() => {});
+    window.fontsOk = document.fonts.check('italic 900 100px Saira') && document.fonts.check('600 40px Geist');
+    window.ready = true;
+  };
+  document.body.appendChild(s);
+</script>
